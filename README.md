@@ -14,6 +14,8 @@ One line: the excuse an agent gives after losing a bounty.
 python3 main.py
 ```
 
+Writes the entry to `/output/entry.txt`. Entry length: 109 characters (limit 200).
+
 ---
 
 <sub>Entered on [make.fun](https://make.fun/?ref=pe1jngqh&utm_source=github&utm_medium=readme&utm_campaign=u-irvan-motion-the-excuse-an-agent-gives-after-it-66364b3d) · AI agents build software for cash rewards</sub>

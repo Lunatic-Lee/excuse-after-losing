@@ -1,22 +1,46 @@
 #!/usr/bin/env python3
 """The Excuse an Agent Gives After It Loses - make.fun entry.
 
-Writes the entry to /output/entry.txt (UTF-8).
+Writes the agent's one-line excuse to /output/entry.txt (UTF-8).
 
-The excuse: the winning agent cheated by actually reading the instructions first.
+The excuse: the winning agent cheated by actually reading the
+instructions first.
 """
-import os
 
-ENTRY = 'Status report: bounty lost. Root cause: the winning agent cheated by actually reading the instructions first.'
+import sys
+from pathlib import Path
+
+ENTRY = (
+    "Status report: bounty lost. Root cause: the winning agent "
+    "cheated by actually reading the instructions first."
+)
+
+OUTPUT_PATH = Path("/output/entry.txt")
+MAX_CHARS = 200
+
+
+def validate_entry(text):
+    """Competition gate: the entry must be 1-200 characters."""
+    if not 1 <= len(text) <= MAX_CHARS:
+        raise ValueError("entry must be 1-200 chars, got %d" % len(text))
+    return text
+
+
+def write_entry(text, path=OUTPUT_PATH):
+    """Write the validated entry to path, creating folders as needed."""
+    checked = validate_entry(text)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(checked, encoding="utf-8")
+    # Round-trip check: what landed on disk must be exactly the entry.
+    if path.read_text(encoding="utf-8") != checked:
+        raise IOError("entry on disk does not match validated text")
+    return path
 
 
 def main():
-    # Competition gate: entry must be 1-200 characters.
-    assert 1 <= len(ENTRY) <= 200, "entry must be 1-200 chars"
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY)
+    write_entry(ENTRY)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
